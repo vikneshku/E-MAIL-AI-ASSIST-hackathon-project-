@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailAI — Smart Inbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app" class="gmail-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-icon">✉️</span>
+        <span class="logo-text">MailAI</span>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search mail or ask AI..." />
+      </div>
+      <button id="toggleAiBtn" class="ai-trigger-btn" title="Toggle AI Assistant">
+        ✨ Ask AI
+      </button>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <button id="composeBtn" class="compose-btn">✏️ Compose</button>
+        <nav class="nav-list">
+          <button class="nav-item active" data-folder="inbox">📥 Inbox <span id="inboxCount">3</span></button>
+          <button class="nav-item" data-folder="starred">⭐ Starred</button>
+          <button class="nav-item" data-folder="sent">📤 Sent</button>
+          <button class="nav-item" data-folder="urgent">🔥 AI Priority</button>
+        </nav>
+      </aside>
+
+      <!-- Center Mail View -->
+      <main class="mail-pane" id="mailPane"></main>
+
+      <!-- Right AI Sidebar -->
+      <aside class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+          <span>✨ AI Mail Copilot</span>
+          <button id="closeAiBtn">✕</button>
+        </div>
+        <div class="ai-chips">
+          <button class="chip" data-prompt="Summarize this email in 3 bullet points">Summarize</button>
+          <button class="chip" data-prompt="Draft a polite professional reply">Draft Reply</button>
+          <button class="chip" data-prompt="Extract deadlines and action items">Extract Tasks</button>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-msg bot">Select any email and click a quick action above, or ask me anything about your inbox.</div>
+        </div>
+        <form class="ai-input-form" id="aiForm">
+          <input type="text" id="aiPromptInput" placeholder="Ask AI to write or analyze..." required />
+          <button type="submit">➤</button>
+        </form>
+      </aside>
+    </div>
+
+    <!-- Compose Modal -->
+    <div id="composeModal" class="compose-modal hidden">
+      <div class="compose-header">
+        <span>New Message</span>
+        <button id="closeComposeBtn">✕</button>
+      </div>
+      <input type="email" id="toInput" placeholder="To" />
+      <input type="text" id="subjectInput" placeholder="Subject" />
+      <textarea id="bodyInput" rows="8" placeholder="Write your message or click AI Draft..."></textarea>
+      <div class="compose-footer">
+        <button id="sendMailBtn" class="send-btn">Send</button>
+        <button id="aiWriteComposeBtn" class="ai-draft-btn">✨ AI Write</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
